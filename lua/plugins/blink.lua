@@ -39,6 +39,9 @@ return {
     },
 
     completion = {
+      keyword = {
+        range = "prefix",
+      },
       accept = {
         -- experimental auto-brackets support
         auto_brackets = {
@@ -73,6 +76,7 @@ return {
       -- with blink.compat
       compat = {},
       default = { "lsp", "path", "snippets", "buffer" },
+      min_keyword_length = 3,
     },
 
     cmdline = {

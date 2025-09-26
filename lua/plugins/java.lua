@@ -131,11 +131,52 @@ return {
         -- These depend on nvim-dap, but can additionally be disabled by setting false here.
         dap = { hotcodereplace = "auto", config_overrides = {} },
         -- Can set this to false to disable main class scan, which is a performance killer for large project
-        dap_main = {},
+        -- dap_main = {},
+        dap_main = false,
         test = true,
         settings = {
           java = {
             autobuild = { enabled = false },
+            completion = {
+              maxResults = 30,
+              favoriteStaticMembers = {
+                "org.junit.Assert.*",
+                "org.junit.Assume.*",
+                "org.junit.jupiter.api.Assertions.*",
+                "org.junit.jupiter.api.Assumptions.*",
+                "org.junit.jupiter.api.DynamicContainer.*",
+                "org.junit.jupiter.api.DynamicTest.*",
+                "org.mockito.Mockito.*",
+                "org.mockito.ArgumentMatchers.*",
+                "org.mockito.Answers.*",
+                "org.hamcrest.MatcherAssert.*",
+                "org.hamcrest.Matchers.*",
+              },
+              filteredTypes = {
+                "com.sun.*",
+                "io.micrometer.shaded.*",
+                "java.awt.*",
+                "jdk.*",
+                "sun.*",
+              },
+            },
+            configuration = {
+              updateBuildConfiguration = "interactive",
+            },
+            signatureHelp = { enabled = true },
+            codeGeneration = {
+              toString = {
+                template = "${object.className}{${member.name()}=${member.value}, ${otherMembers}}",
+              },
+              useBlocks = true,
+            },
+            references = {
+              includeAccessors = true,
+              includeDecompiledSources = false,
+            },
+            symbols = {
+              includeSourceMethodDeclarations = true,
+            },
             inlayHints = {
               parameterNames = {
                 enabled = "all",
@@ -284,6 +325,8 @@ return {
                 end
               end
             end
+
+            vim.bo[args.buf].omnifunc = "v:lua.vim.lsp.omnifunc"
 
             -- User can set additional keymaps in opts.on_attach
             if opts.on_attach then
