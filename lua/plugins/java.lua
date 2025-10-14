@@ -161,6 +161,24 @@ return {
               },
             },
             configuration = {
+              runtimes = {
+                {
+                  name = "JavaSE-1.8",
+                  path = "/home/aberu/jdks/amazon/amazon-corretto-8/",
+                },
+                {
+                  name = "JavaSE-11",
+                  path = "/home/aberu/jdks/amazon/amazon-corretto-11/",
+                },
+                {
+                  name = "JavaSE-17",
+                  path = "/home/aberu/jdks/amazon/amazon-corretto-17/",
+                },
+                {
+                  name = "JavaSE-21",
+                  path = "/home/aberu/jdks/amazon/amazon-corretto-21/",
+                },
+              },
               updateBuildConfiguration = "interactive",
             },
             signatureHelp = { enabled = true },
