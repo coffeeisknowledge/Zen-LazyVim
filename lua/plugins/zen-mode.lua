@@ -5,7 +5,7 @@ return {
     plugins = {
       gitsigns = true,
       tmux = true,
-      kitty = { enabled = false, font = "+1" },
+      kitty = { enabled = false, font = "+2" },
     },
   },
 }

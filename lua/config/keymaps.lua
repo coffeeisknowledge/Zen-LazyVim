@@ -2,14 +2,15 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 
-local discipline = require("aberu.discipline")
+-- local discipline = require("aberu.discipline")
 
-discipline.cowboy()
+-- discipline.cowboy()
 
 local map = vim.keymap.set
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
+map("i", "kj", "<ESC>")
 
 -- map("n", "<leader>tn", "<cmd>tabnew<CR>", { noremap = true, silent = true })
 -- map("n", "<A-a>", "<cmd>tabprevious<CR>", { noremap = true, silent = true })
@@ -42,3 +43,7 @@ map("n", "<leader>z", "<cmd>ZenMode<CR>", { desc = "Zen Mode" })
 
 -- View error
 map("n", "<A-e>", vim.diagnostic.open_float, { desc = "Show line diagnostic"})
+
+
+-- save file
+map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>noautocmd w<CR>", { desc = "Save File", noremap = true, silent = true })

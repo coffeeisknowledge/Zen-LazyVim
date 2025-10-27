@@ -4,6 +4,7 @@ return {
     build = ":MasonUpdate",
     opts = function(_, opts)
       vim.list_extend(opts.ensure_installed, {
+        "tree-sitter-cli",
         "stylua",
         "selene",
         "luacheck",
