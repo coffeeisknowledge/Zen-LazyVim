@@ -1,3 +1,7 @@
+local capabilities = LazyVim.has("blink.cmp") and require("blink.cmp").get_lsp_capabilities()
+  or LazyVim.has("cmp-nvim-lsp") and require("cmp_nvim_lsp").default_capabilities()
+  or nil
+
 return {
   "nvim-flutter/flutter-tools.nvim",
   lazy = false,
@@ -14,6 +18,9 @@ return {
         },
       },
       fvm = true,
+      lsp = {
+        capabilities = capabilities,
+      },
       widget_guides = {
         enabled = true,
       },
