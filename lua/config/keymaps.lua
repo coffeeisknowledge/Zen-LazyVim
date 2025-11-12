@@ -47,3 +47,4 @@ map("n", "<A-e>", vim.diagnostic.open_float, { desc = "Show line diagnostic"})
 
 -- save file
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>noautocmd w<CR>", { desc = "Save File", noremap = true, silent = true })
+map({ "i", "x", "n", "s" }, "<C-S>", "<cmd>noautocmd wa<CR>", { desc = "Save All Files", noremap = true, silent = true })
