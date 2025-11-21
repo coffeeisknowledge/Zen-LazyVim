@@ -42,9 +42,13 @@ map("n", "<C-a>", "gg<S-v>G")
 map("n", "<leader>z", "<cmd>ZenMode<CR>", { desc = "Zen Mode" })
 
 -- View error
-map("n", "<A-e>", vim.diagnostic.open_float, { desc = "Show line diagnostic"})
-
+map("n", "<A-e>", vim.diagnostic.open_float, { desc = "Show line diagnostic" })
 
 -- save file
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>noautocmd w<CR>", { desc = "Save File", noremap = true, silent = true })
-map({ "i", "x", "n", "s" }, "<C-S>", "<cmd>noautocmd wa<CR>", { desc = "Save All Files", noremap = true, silent = true })
+map(
+  { "i", "x", "n", "s" },
+  "<C-S>",
+  "<cmd>noautocmd wa<CR>",
+  { desc = "Save All Files", noremap = true, silent = true }
+)
