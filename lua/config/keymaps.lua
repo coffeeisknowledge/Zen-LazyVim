@@ -52,3 +52,7 @@ map(
   "<cmd>noautocmd wa<CR>",
   { desc = "Save All Files", noremap = true, silent = true }
 )
+
+-- Scratch buffers
+map("n", "<M-C-n>", "<cmd>Scratch<cr>", { desc = "Crear nuevo Scratch buffer", noremap = true, silent = true })
+map("n", "<M-C-o>", "<cmd>ScratchOpen<cr>", { desc = "Abrir Scratch buffer existente", noremap = true, silent = true })

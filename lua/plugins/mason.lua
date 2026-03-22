@@ -12,6 +12,9 @@ return {
         "shfmt",
         "java-debug-adapter",
         "java-test",
+        "bacon",
+        "bacon-ls",
+        "rust-analyzer",
       })
     end,
   },

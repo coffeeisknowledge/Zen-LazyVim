@@ -4,7 +4,11 @@ local capabilities = LazyVim.has("blink.cmp") and require("blink.cmp").get_lsp_c
 
 return {
   "nvim-flutter/flutter-tools.nvim",
-  lazy = false,
+  lazy = true,
+  ft = {
+    "dart",
+    "yaml",
+  },
   dependencies = {
     "nvim-lua/plenary.nvim",
     -- 'stevearc/dressing.nvim', -- optional for vim.ui.select

@@ -199,7 +199,7 @@ return {
             },
             inlayHints = {
               parameterNames = {
-                enabled = "all",
+                enabled = "none",
               },
             },
           },

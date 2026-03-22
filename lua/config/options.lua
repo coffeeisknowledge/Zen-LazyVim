@@ -35,3 +35,9 @@ vim.g.lazyvim_php_lsp = "intelephense"
 vim.opt.swapfile = false
 vim.opt.backup = false
 vim.opt.writebackup = false
+
+vim.opt.lazyredraw = false
+vim.opt.ttyfast = true
+
+-- Rust
+vim.g.lazyvim_rust_diagnostics = "bacon-ls"

@@ -6,10 +6,17 @@ return {
   config = function()
     local colors = require("solarized-osaka.colors").setup()
     require("incline").setup({
+      -- highlight = {
+      --   groups = {
+      --     InclineNormal = { guibg = colors.magenta500, guifg = colors.base04 },
+      --     InclineNormalNC = { guifg = colors.violet500, guibg = colors.base03 },
+      --   },
+      -- },
+
       highlight = {
         groups = {
-          InclineNormal = { guibg = colors.magenta500, guifg = colors.base04 },
-          InclineNormalNC = { guifg = colors.violet500, guibg = colors.base03 },
+          InclineNormal = { guibg = "#073642", guifg = "#eee8d5" },
+          InclineNormalNC = { guibg = "#002b36", guifg = "#586e75" },
         },
       },
       window = { margin = { vertical = 0, horizontal = 0 } },

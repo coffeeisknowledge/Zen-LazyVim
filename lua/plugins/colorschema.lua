@@ -12,6 +12,8 @@ return {
           comments = { italic = true },
           keywords = { italic = true },
           functions = { italic = true },
+          floats = "transparent",
+          sidebars = "transparent",
           variables = {},
         },
       }
