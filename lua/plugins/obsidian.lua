@@ -17,6 +17,10 @@ return {
       -- },
     },
 
+    ui = {
+      enable = false,
+    },
+
     -- Directorio para notas rápidas
     notes_subdir = "inbox",
 
