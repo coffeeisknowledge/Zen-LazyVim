@@ -212,17 +212,28 @@ return {
     keys = {
       { "<c-j>", "<c-j>", ft = "fzf", mode = "t", nowait = true },
       { "<c-k>", "<c-k>", ft = "fzf", mode = "t", nowait = true },
+      -- {
+      --   "<leader>,",
+      --   "<cmd>FzfLua buffers sort_mru=true sort_lastused=true<cr>",
+      --   desc = "Switch Buffer",
+      -- },
+      -- { "<leader>/", LazyVim.pick("live_grep"), desc = "Grep (Root Dir)" },
+      { "<leader>/", "<cmd>RG<CR>", desc = "Live Grep (FZF)" },
+      -- { "<leader>:", "<cmd>FzfLua command_history<cr>", desc = "Command History" },
+      { "<leader>:", "<cmd>History:<CR>", desc = "Command History (FZF)" },
+      -- { "<leader><space>", LazyVim.pick("files"), desc = "Find Files (Root Dir)" },
+      { "<leader><space>", "<cmd>Files<cr>", desc = "Find Files (Root Dir)" },
+      -- find
+      -- { "<leader>fb", "<cmd>FzfLua buffers sort_mru=true sort_lastused=true<cr>", desc = "Buffers" },
+      -- { "<leader>fB", "<cmd>FzfLua buffers<cr>", desc = "Buffers (all)" },
+
       {
         "<leader>,",
-        "<cmd>FzfLua buffers sort_mru=true sort_lastused=true<cr>",
-        desc = "Switch Buffer",
+        "<cmd>Buffers<CR>",
+        desc = "Switch Buffer (FZF)",
       },
-      { "<leader>/", LazyVim.pick("live_grep"), desc = "Grep (Root Dir)" },
-      { "<leader>:", "<cmd>FzfLua command_history<cr>", desc = "Command History" },
-      { "<leader><space>", LazyVim.pick("files"), desc = "Find Files (Root Dir)" },
-      -- find
-      { "<leader>fb", "<cmd>FzfLua buffers sort_mru=true sort_lastused=true<cr>", desc = "Buffers" },
-      { "<leader>fB", "<cmd>FzfLua buffers<cr>", desc = "Buffers (all)" },
+      { "<leader>fb", "<cmd>Buffers<CR>", desc = "Buffers (FZF)" },
+      { "<leader>fB", "<cmd>Buffers<CR>", desc = "Buffers (all) (FZF)" },
       { "<leader>fc", LazyVim.pick.config_files(), desc = "Find Config File" },
       -- { "<leader>ff", LazyVim.pick("files"), desc = "Find Files (Root Dir)" },
       { "<leader>ff", "<cmd>Files<cr>", desc = "Find Files (Root Dir)" },

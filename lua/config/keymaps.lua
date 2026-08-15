@@ -3,10 +3,16 @@
 -- Add any additional keymaps here
 
 -- local discipline = require("aberu.discipline")
+-- yiw = copiar una palabra
+-- daw = eliminar una palabra (no la copia)
+-- diw = corta una palabra
+-- yap = copiar un parrafo (lineas juntas)
 
 -- discipline.cowboy()
 
 local map = vim.keymap.set
+
+local opts = {noremap = true, silent = true}
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
@@ -56,3 +62,34 @@ map(
 -- Scratch buffers
 map("n", "<M-C-n>", "<cmd>Scratch<cr>", { desc = "Crear nuevo Scratch buffer", noremap = true, silent = true })
 map("n", "<M-C-o>", "<cmd>ScratchOpen<cr>", { desc = "Abrir Scratch buffer existente", noremap = true, silent = true })
+
+-- Quick edit
+
+map("n", "x", '"_x')
+map("n", "<leader>p", '"0p')
+map("n", "<leader>P", '"0P')
+map("v", "<leader>p", '"0p')
+map("n", "<leader>c", '"_c')
+map("n", "<leader>C", '"_C')
+map("v", "<leader>c", '"_c')
+map("v", "<leader>C", '"_C')
+map("n", "<leader>d", '"_d')
+map("n", "<leader>D", '"_D')
+map("v", "<leader>d", '"_d')
+map("v", "<leader>D", '"_D')
+
+-- Delete a word backwards
+map("n", "dw", 'vb"_d')
+
+-- Disable continuations
+map("n", "<leader>o", "o<Esc>^Da", opts)
+map("n", "<leader>O", "O<Esc>^Da", opts)
+
+-- inlay hints
+map("n", "<leader>i", function ()
+  require("aberu.lsp").toggleInlayHints()
+end, { desc = "Toggle Inlay Hints" } )
+
+vim.api.nvim_create_user_command("ToggleAutoformat", function()
+	require("aberu.lsp").toggleAutoformat()
+end, { desc = "Toggle Autoformat"})
